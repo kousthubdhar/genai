@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Summarizer</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Document Assistant</p>
+          <h1>Summarize PDF content instantly</h1>
+          <p class="hero-description">
+            Upload a PDF file and receive a crisp, readable summary extracted from the document.
+          </p>
+        </div>
+      </header>
+
+      <main class="content-card">
+        <section class="form-section">
+          <div class="section-heading">
+            <div>
+              <h2>Upload PDF</h2>
+              <p class="section-description">
+                Choose a PDF file and get a summary of the most important points.
+              </p>
+            </div>
+          </div>
+
+          <form action="/" method="post" enctype="multipart/form-data" class="upload-form">
+            <input type="file" id="pdf_file" name="pdf_file" accept="application/pdf" />
+            <label for="pdf_file" class="file-input-label">
+              <span>Select PDF file</span>
+            </label>
+            <button type="submit" class="primary-button">Generate summary</button>
+          </form>
+
+          {% if error %}
+          <div class="message error">{{ error }}</div>
+          {% endif %}
+        </section>
+
+        {% if summary %}
+        <section class="result-section">
+          <div class="section-heading">
+            <div>
+              <h2>Summary</h2>
+              <p class="section-description">A concise overview generated from the uploaded document.</p>
+            </div>
+          </div>
+          <div class="result-block">
+            <pre>{{ summary }}</pre>
+          </div>
+        </section>
+        {% endif %}
+
+        {% if extracted_text %}
+        <section class="source-section">
+          <div class="section-heading">
+            <div>
+              <h2>Preview</h2>
+              <p class="section-description">First part of the extracted text from your PDF.</p>
+            </div>
+          </div>
+          <div class="result-block">
+            <pre>{{ extracted_text[:1200] }}{% if extracted_text|length > 1200 %}...{% endif %}</pre>
+          </div>
+        </section>
+        {% endif %}
+      </main>
+
+      <footer class="footer-bar">
+        <p>Flask · pdfplumber · Transformers</p>
+      </footer>
+    </div>
+  </body>
+</html>
